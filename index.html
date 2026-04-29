@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rescue Grid Pathfinder</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>🧭 Rescue Grid Pathfinder</h1>
+    <div class="controls">
+      <label>Grid:
+        <input id="rows" type="number" min="5" max="100" value="25" /> ×
+        <input id="cols" type="number" min="5" max="100" value="35" />
+      </label>
+      <button id="resize">Resize</button>
+      <select id="tool">
+        <option value="wall">🧱 Wall</option>
+        <option value="start">🚁 Start</option>
+        <option value="goal">🎯 Goal</option>
+        <option value="flood">🌊 Flood (+weight)</option>
+        <option value="erase">🧼 Erase</option>
+      </select>
+      <select id="algo">
+        <option value="astar">A* (Manhattan)</option>
+        <option value="dijkstra">Dijkstra</option>
+        <option value="bfs">BFS (unweighted)</option>
+      </select>
+      <button id="run">▶ Run</button>
+      <button id="step">⏭ Step</button>
+      <button id="clearPath">Clear Path</button>
+      <button id="clearAll">Clear All</button>
+      <button id="randomMaze">Random Maze</button>
+      <button id="save">Save Map</button>
+      <button id="load">Load Map</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="legend">
+      <span class="chip chip-start">Start</span>
+      <span class="chip chip-goal">Goal</span>
+      <span class="chip chip-wall">Wall</span>
+      <span class="chip chip-flood">Flood (cost 5)</span>
+      <span class="chip chip-visited">Visited</span>
+      <span class="chip chip-path">Path</span>
+    </div>
+    <div id="grid" class="grid"></div>
+  </main>
+
+  <footer>
+    <p>
+      Left click: paint | Right click: erase | Drag to draw. Multiple 🎯 goals supported.
+      Algorithm finds the <em>nearest</em> reachable goal.
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
